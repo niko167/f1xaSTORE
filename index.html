@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1XAAAAASTORE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            min-height: 100vh;
+            padding: 70px 20px 20px;
+            background-image: url('https://l.top4top.io/p_3521vw8y52.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(25, 50, 80, 0.85);
+            z-index: -1;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to right, #2196F3, #1565C0);
+            color: white;
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo {
+            height: 40px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+        
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #FF5722;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(to right, #2196F3, #1565C0);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+        
+        header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        header p {
+            font-size: 17px;
+            opacity: 0.9;
+        }
+        
+        .page {
+            display: none;
+            padding: 35px;
+            min-height: 500px;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #1565C0;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .form-group input:focus {
+            border-color: #2196F3;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.2);
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #2196F3, #1565C0);
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(33, 150, 243, 0.4);
+        }
+        
+        .btn-full {
+            width: 100%;
+        }
+        
+        .btn-secondary {
+            background: #f1f1f1;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .country-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .country-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            border: 2px solid #f1f1f1;
+            position: relative;
+        }
+        
+        .country-item:hover {
+            transform: translateY(-5px);
+            border-color: #2196F3;
+            box-shadow: 0 12px 25px rgba(33, 150, 243, 0.2);
+        }
+        
+        .country-flag {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+        
+        .country-name {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 17px;
+            color: #1565C0;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .country-price {
+            color: #2196F3;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 19px;
+        }
+        
+        .country-price .original {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 15px;
+            margin-right: 8px;
+        }
+        
+        .add-to-cart {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            background: #1565C0;
+            transform: scale(1.1);
+        }
+        
+        .qris-container {
+            text-align: center;
+            padding: 30px;
+            background: #f9f9f9;
+            border-radius: 15px;
+            margin: 30px 0;
+            border: 2px dashed #2196F3;
+        }
+        
+        .qris-image {
+            max-width: 280px;
+            margin: 0 auto 25px;
+            display: block;
+            border: 1px solid #ddd;
+            padding: 12px;
+            background: white;
+            border-radius: 10px;
+        }
+        
+        .timer {
+            font-size: 26px;
+            font-weight: 700;
+            color: #ff3b30;
+            margin-bottom: 25px;
+            background: #fff4f4;
+            padding: 12px 20px;
+            border-radius: 10px;
+            display: inline-block;
+            min-width: 130px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .number-display {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #2196F3 0%, #1565C0 100%);
+            border-radius: 15px;
+            margin: 30px 0;
+            font-size: 30px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 2px;
+            font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 8px 25px rgba(33, 150, 243, 0.3);
+        }
+        
+        .otp-container {
+            text-align: center;
+            margin-top: 35px;
+        }
+        
+        .otp-code {
+            font-size: 46px;
+            font-weight: 700;
+            color: #2196F3;
+            margin: 30px 0;
+            padding: 25px;
+            background: #f9f9f9;
+            border-radius: 15px;
+            letter-spacing: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .info-text {
+            text-align: center;
+            margin: 25px 0;
+            color: #555;
+            line-height: 1.7;
+            font-size: 17px;
+        }
+        
+        .promo-banner {
+            background: linear-gradient(to right, #2196F3, #1565C0);
+            color: white;
+            padding: 18px;
+            text-align: center;
+            border-radius: 12px;
+            margin: 25px 0;
+            font-weight: 600;
+            font-size: 19px;
+            box-shadow: 0 8px 25px rgba(33, 150, 243, 0.3);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            font-size: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .page-title {
+            color: #1565C0;
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 28px;
+            text-align: center;
+        }
+        
+        /* Cart Page Styles */
+        .cart-items {
+            margin: 20px 0;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .cart-item-flag {
+            font-size: 30px;
+        }
+        
+        .cart-item-details h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: #1565C0;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            color: #2196F3;
+            font-weight: 600;
+        }
+        
+        .cart-item-remove {
+            background: #ff5722;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .cart-item-remove:hover {
+            background: #e64a19;
+        }
+        
+        .cart-total {
+            text-align: right;
+            margin: 20px 0;
+            font-size: 20px;
+            font-weight: 600;
+            color: #1565C0;
+        }
+        
+        .cart-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+        }
+        
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(33, 150, 243, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            flex-direction: column;
+        }
+        
+        .loading-spinner {
+            width: 70px;
+            height: 70px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        .loading-text {
+            color: white;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 992px) {
+            .country-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+            
+            .navbar {
+                padding: 10px 20px;
+            }
+            
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .logo-text {
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .country-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+            
+            .number-display {
+                font-size: 24px;
+            }
+            
+            .otp-code {
+                font-size: 36px;
+                letter-spacing: 6px;
+                padding: 20px;
+            }
+            
+            .page {
+                padding: 25px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .cart-actions {
+                flex-direction: column;
+            }
+            
+            .logo {
+                height: 35px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .country-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 15px;
+            }
+            
+            .country-item {
+                padding: 15px;
+            }
+            
+            .country-flag {
+                font-size: 35px;
+            }
+            
+            .page-title {
+                font-size: 24px;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .cart-item-actions {
+                align-self: flex-end;
+            }
+            
+            .logo-text {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">loading F1xa...</div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="https://l.top4top.io/p_35215yuwl9.png" alt="user" class="logo">
+            <span class="logo-text">F1XA NOKOS</span>
+        </div>
+        
+        <div class="nav-links">
+            <a href="#" onclick="showPage('countryPage')"><i class="fas fa-home"></i> Beranda</a>
+            <a href="#" onclick="showPage('cartPage')"><i class="fas fa-shopping-cart"></i> Keranjang</a>
+            <a href="#"><i class="fas fa-phone"></i> Kontak</a>
+            <a href="#"><i class="fas fa-question-circle"></i> Bantuan</a>
+        </div>
+        
+        <div class="cart-icon" onclick="showPage('cartPage')">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1><i class="fab fa-whatsapp"></i>F1XA STORE</h1>
+            <p>Jual Nokos WhatsApp Seluruh Negara</p>
+        </header>
+        
+        <!-- Halaman Login -->
+        <div id="loginPage" class="page active">
+            <h2 class="page-title">Login</h2>
+            <div class="form-group">
+                <label for="username"><i class="fas fa-user"></i> Username</label>
+                <input type="text" id="username" placeholder="Masukkan username">
+            </div>
+            <div class="form-group">
+                <label for="password"><i class="fas fa-lock"></i> Password</label>
+                <input type="password" id="password" placeholder="Masukkan password">
+            </div>
+            <button class="btn btn-full" onclick="login()"><i class="fas fa-sign-in-alt"></i> Login</button>
+            <p class="info-text">Belum punya akun? <a href="#" style="color: #2196F3; text-decoration: none; font-weight: 500;" onclick="alert('Silahkan hubungi admin untuk mendaftar')">Daftar di sini</a></p>
+        </div>
+        
+        <!-- Halaman Daftar Negara -->
+        <div id="countryPage" class="page">
+            <h2 class="page-title">Pilih Negara Tujuan</h2>
+            <div class="promo-banner">
+                <i class="fas fa-gift"></i> PROMO: Pembelian pertama hanya Rp 8.000!
+            </div>
+            
+            <div class="country-grid">
+                <div class="country-item">
+                    <div class="country-flag">🇺🇸</div>
+                    <div class="country-name">Amerika Serikat</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('US', 'Amerika Serikat', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('US')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇬🇧</div>
+                    <div class="country-name">Inggris</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('UK', 'Inggris', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('UK')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇮🇩</div>
+                    <div class="country-name">Indonesia</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('ID', 'Indonesia', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('ID')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇸🇬</div>
+                    <div class="country-name">Singapura</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('SG', 'Singapura', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('SG')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇲🇾</div>
+                    <div class="country-name">Malaysia</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('MY', 'Malaysia', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('MY')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇯🇵</div>
+                    <div class="country-name">Jepang</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('JP', 'Jepang', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('JP')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇰🇷</div>
+                    <div class="country-name">Korea Selatan</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('KR', 'Korea Selatan', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('KR')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇦🇺</div>
+                    <div class="country-name">Australia</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('AU', 'Australia', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('AU')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇨🇦</div>
+                    <div class="country-name">Kanada</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('CA', 'Kanada', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('CA')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇩🇪</div>
+                    <div class="country-name">Jerman</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('DE', 'Jerman', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('DE')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇫🇷</div>
+                    <div class="country-name">Prancis</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('FR', 'Prancis', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('FR')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇧🇷</div>
+                    <div class="country-name">Brasil</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('BR', 'Brasil', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('BR')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇮🇳</div>
+                    <div class="country-name">India</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('IN', 'India', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('IN')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇷🇺</div>
+                    <div class="country-name">Rusia</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('RU', 'Rusia', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('RU')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇨🇳</div>
+                    <div class="country-name">China</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('CN', 'China', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('CN')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇪🇸</div>
+                    <div class="country-name">Spanyol</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('ES', 'Spanyol', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('ES')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇮🇹</div>
+                    <div class="country-name">Italia</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('IT', 'Italia', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('IT')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇳🇱</div>
+                    <div class="country-name">Belanda</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('NL', 'Belanda', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('NL')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇹🇷</div>
+                    <div class="country-name">Turki</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('TR', 'Turki', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('TR')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇸🇦</div>
+                    <div class="country-name">Arab Saudi</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('SA', 'Arab Saudi', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('SA')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇿🇦</div>
+                    <div class="country-name">Afrika Selatan</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('ZA', 'Afrika Selatan', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('ZA')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇲🇽</div>
+                    <div class="country-name">Meksiko</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('MX', 'Meksiko', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('MX')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇦🇪</div>
+                    <div class="country-name">Uni Emirat Arab</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('AE', 'Uni Emirat Arab', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('AE')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇨🇭</div>
+                    <div class="country-name">Swiss</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('CH', 'Swiss', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('CH')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇸🇪</div>
+                    <div class="country-name">Swedia</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('SE', 'Swedia', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('SE')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇳🇴</div>
+                    <div class="country-name">Norwegia</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('NO', 'Norwegia', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('NO')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇩🇰</div>
+                    <div class="country-name">Denmark</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('DK', 'Denmark', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('DK')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇫🇮</div>
+                    <div class="country-name">Finlandia</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('FI', 'Finlandia', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('FI')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇧🇪</div>
+                    <div class="country-name">Belgia</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('BE', 'Belgia', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('BE')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇦🇹</div>
+                    <div class="country-name">Austria</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('AT', 'Austria', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('AT')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇮🇪</div>
+                    <div class="country-name">Irlandia</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('IE', 'Irlandia', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('IE')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+                
+                <div class="country-item">
+                    <div class="country-flag">🇵🇹</div>
+                    <div class="country-name">Portugal</div>
+                    <div class="country-price"><span class="original">Rp 15.000</span> Rp 8.000</div>
+                    <button class="add-to-cart" onclick="addToCart('PT', 'Portugal', 8000)"><i class="fas fa-plus"></i></button>
+                    <button class="btn btn-full" onclick="buyNumber('PT')"><i class="fas fa-shopping-cart"></i> Beli</button>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-full" onclick="showPage('cartPage')"><i class="fas fa-shopping-cart"></i> Lihat Keranjang</button>
+                <button class="btn btn-secondary btn-full" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+        
+        <!-- Halaman Keranjang -->
+        <div id="cartPage" class="page">
+            <h2 class="page-title">Keranjang Belanja</h2>
+            
+            <div id="cartItems" class="cart-items">
+                <!-- Item keranjang akan ditambahkan secara dinamis -->
+                <p class="info-text" id="emptyCart">Keranjang Anda masih kosong</p>
+            </div>
+            
+            <div class="cart-total">
+                Total: <span id="cartTotal">Rp 0</span>
+            </div>
+            
+            <div class="cart-actions">
+                <button class="btn btn-secondary" onclick="showPage('countryPage')"><i class="fas fa-arrow-left"></i> Lanjutkan Belanja</button>
+                <button class="btn" onclick="checkout()"><i class="fas fa-check"></i> Checkout</button>
+            </div>
+        </div>
+        
+        <!-- Halaman Pembayaran QRIS -->
+        <div id="paymentPage" class="page">
+            <h2 class="page-title">Pembayaran via QRIS</h2>
+            <p class="info-text">Silakan lakukan pembayaran dengan scan QRIS di bawah ini. Pembayaran akan otomatis dibatalkan jika waktu habis.</p>
+            
+            <div class="qris-container">
+                <div class="timer" id="timer">20:00</div>
+                <img src="https://j.top4top.io/p_352144hii0.jpg" alt="QR Code Pembayaran" class="qris-image">
+                <p class="info-text">Scan QR code di atas untuk melakukan pembayaran sebesar <strong id="paymentAmount">Rp 8.000</strong></p>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-full" onclick="checkPayment()"><i class="fas fa-check-circle"></i> Sudah Bayar</button>
+                <button class="btn btn-secondary btn-full" onclick="showPage('cartPage')"><i class="fas fa-arrow-left"></i> Kembali</button>
+            </div>
+        </div>
+        
+        <!-- Halaman Nomor dan OTP -->
+        <div id="numberPage" class="page">
+            <h2 class="page-title">Nomor WhatsApp Anda</h2>
+            <p class="info-text">Selamat! Pembayaran Anda berhasil. Berikut adalah nomor WhatsApp yang telah Anda beli.</p>
+            
+            <div class="number-display" id="phoneNumber">+1 234-567-8900</div>
+            
+            <div class="otp-container">
+                <p>Klik tombol di bawah untuk mendapatkan kode OTP:</p>
+                <button class="btn btn-full" onclick="getOTP()"><i class="fas fa-key"></i> Ambil OTP</button>
+                
+                <div id="otpContainer" style="display: none;">
+                    <div class="otp-code" id="otpCode">123456</div>
+                    <p>Gunakan kode OTP di atas untuk verifikasi WhatsApp. Kode akan kadaluarsa dalam 10 menit.</p>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-full" onclick="showPage('countryPage')"><i class="fas fa-shopping-cart"></i> Beli Lagi</button>
+                <button class="btn btn-secondary btn-full" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            &copy; FIXA DEV
+        </div>
+    </div>
+
+    <script>
+        // Variabel global
+        let countdown;
+        let timeLeft = 20 * 60; // 20 menit dalam detik
+        let selectedCountry = '';
+        let cart = [];
+        
+        // Fungsi untuk menampilkan halaman tertentu
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            
+            // Jika pindah ke halaman pembayaran, mulai timer
+            if (pageId === 'paymentPage') {
+                startTimer();
+            }
+            
+            // Jika pindah ke halaman nomor, generate nomor
+            if (pageId === 'numberPage') {
+                generatePhoneNumber();
+            }
+            
+            // Jika pindah ke halaman keranjang, perbarui tampilan keranjang
+            if (pageId === 'cartPage') {
+                updateCartDisplay();
+            }
+        }
+        
+        // Fungsi untuk menampilkan loading
+        function showLoading() {
+            document.getElementById('loadingOverlay').style.display = 'flex';
+        }
+        
+        // Fungsi untuk menyembunyikan loading
+        function hideLoading() {
+            document.getElementById('loadingOverlay').style.display = 'none';
+        }
+        
+        // Fungsi login sederhana dengan animasi loading
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username && password) {
+                showLoading();
+                
+                // Simulasi proses login dengan timeout
+                setTimeout(() => {
+                    hideLoading();
+                    showPage('countryPage');
+                }, 2000);
+            } else {
+                alert('Username dan password harus diisi!');
+            }
+        }
+        
+        // Fungsi logout
+        function logout() {
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            cart = [];
+            updateCartCount();
+            showPage('loginPage');
+        }
+        
+        // Fungsi untuk memilih negara
+        function buyNumber(countryCode) {
+            selectedCountry = countryCode;
+            // Reset keranjang dan tambahkan negara yang dipilih
+            cart = [{ code: countryCode, name: getCountryName(countryCode), price: 8000 }];
+            updateCartCount();
+            showPage('paymentPage');
+        }
+        
+        // Fungsi untuk mendapatkan nama negara berdasarkan kode
+        function getCountryName(countryCode) {
+            const countryNames = {
+                'US': 'Amerika Serikat', 'UK': 'Inggris', 'ID': 'Indonesia', 'SG': 'Singapura', 
+                'MY': 'Malaysia', 'JP': 'Jepang', 'KR': 'Korea Selatan', 'AU': 'Australia', 
+                'CA': 'Kanada', 'DE': 'Jerman', 'FR': 'Prancis', 'BR': 'Brasil', 
+                'IN': 'India', 'RU': 'Rusia', 'CN': 'China', 'ES': 'Spanyol', 
+                'IT': 'Italia', 'NL': 'Belanda', 'TR': 'Turki', 'SA': 'Arab Saudi',
+                'ZA': 'Afrika Selatan', 'MX': 'Meksiko', 'AE': 'Uni Emirat Arab',
+                'CH': 'Swiss', 'SE': 'Swedia', 'NO': 'Norwegia', 'DK': 'Denmark',
+                'FI': 'Finlandia', 'BE': 'Belgia', 'AT': 'Austria', 'IE': 'Irlandia',
+                'PT': 'Portugal'
+            };
+            
+            return countryNames[countryCode] || 'Unknown Country';
+        }
+        
+        // Fungsi untuk menambahkan item ke keranjang
+        function addToCart(countryCode, countryName, price) {
+            cart.push({
+                code: countryCode,
+                name: countryName,
+                price: price
+            });
+            
+            updateCartCount();
+            alert(`${countryName} telah ditambahkan ke keranjang!`);
+        }
+        
+        // Fungsi untuk memperbarui jumlah item di keranjang
+        function updateCartCount() {
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+        
+        // Fungsi untuk memperbarui tampilan keranjang
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            const emptyCart = document.getElementById('emptyCart');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                emptyCart.style.display = 'block';
+                cartItems.innerHTML = '<p class="info-text" id="emptyCart">Keranjang Anda masih kosong</p>';
+                cartTotal.textContent = 'Rp 0';
+                return;
+            }
+            
+            emptyCart.style.display = 'none';
+            
+            let itemsHTML = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                total += item.price;
+                itemsHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-flag">${getFlagEmoji(item.code)}</div>
+                            <div class="cart-item-details">
+                                <h3>${item.name}</h3>
+                                <div class="cart-item-price">Rp ${item.price.toLocaleString('id-ID')}</div>
+                            </div>
+                        </div>
+                        <div class="cart-item-actions">
+                            <button class="cart-item-remove" onclick="removeFromCart(${index})">
+                                <i class="fas fa-trash"></i> Hapus
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            cartItems.innerHTML = itemsHTML;
+            cartTotal.textContent = `Rp ${total.toLocaleString('id-ID')}`;
+            document.getElementById('paymentAmount').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+        
+        // Fungsi untuk menghapus item dari keranjang
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartCount();
+            updateCartDisplay();
+        }
+        
+        // Fungsi untuk checkout
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Keranjang Anda masih kosong!');
+                return;
+            }
+            
+            showPage('paymentPage');
+        }
+        
+        // Fungsi untuk mendapatkan emoji bendera berdasarkan kode negara
+        function getFlagEmoji(countryCode) {
+            const flagEmojis = {
+                'US': '🇺🇸', 'UK': '🇬🇧', 'ID': '🇮🇩', 'SG': '🇸🇬', 'MY': '🇲🇾',
+                'JP': '🇯🇵', 'KR': '🇰🇷', 'AU': '🇦🇺', 'CA': '🇨🇦', 'DE': '🇩🇪',
+                'FR': '🇫🇷', 'BR': '🇧🇷', 'IN': '🇮🇳', 'RU': '🇷🇺', 'CN': '🇨🇳',
+                'ES': '🇪🇸', 'IT': '🇮🇹', 'NL': '🇳🇱', 'TR': '🇹🇷', 'SA': '🇸🇦',
+                'ZA': '🇿🇦', 'MX': '🇲🇽', 'AE': '🇦🇪', 'CH': '🇨🇭', 'SE': '🇸🇪',
+                'NO': '🇳🇴', 'DK': '🇩🇰', 'FI': '🇫🇮', 'BE': '🇧🇪', 'AT': '🇦🇹',
+                'IE': '🇮🇪', 'PT': '🇵🇹'
+            };
+            
+            return flagEmojis[countryCode] || '🇺🇳';
+        }
+        
+        // Timer countdown
+        function startTimer() {
+            clearInterval(countdown);
+            timeLeft = 20 * 60; // Reset ke 20 menit
+            
+            countdown = setInterval(() => {
+                timeLeft--;
+                
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                
+                document.getElementById('timer').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(countdown);
+                    alert('Waktu pembayaran telah habis! Silakan coba lagi.');
+                    showPage('cartPage');
+                }
+            }, 1000);
+        }
+        
+        // Simulasi pembayaran berhasil
+        function checkPayment() {
+            clearInterval(countdown);
+            showLoading();
+            
+            // Simulasi proses pembayaran dengan timeout
+            setTimeout(() => {
+                hideLoading();
+                showPage('numberPage');
+            }, 1500);
+        }
+        
+        // Generate nomor telepon berdasarkan negara
+        function generatePhoneNumber() {
+            const countryPrefixes = {
+                'US': '+1', 'UK': '+44', 'ID': '+62', 'SG': '+65', 'MY': '+60', 
+                'JP': '+81', 'KR': '+82', 'AU': '+61', 'CA': '+1', 'DE': '+49', 
+                'FR': '+33', 'BR': '+55', 'IN': '+91', 'RU': '+7', 'CN': '+86',
+                'ES': '+34', 'IT': '+39', 'NL': '+31', 'TR': '+90', 'SA': '+966',
+                'ZA': '+27', 'MX': '+52', 'AE': '+971', 'CH': '+41', 'SE': '+46',
+                'NO': '+47', 'DK': '+45', 'FI': '+358', 'BE': '+32', 'AT': '+43',
+                'IE': '+353', 'PT': '+351'
+            };
+            
+            // Jika ada item di keranjang, gunakan negara pertama
+            if (cart.length > 0) {
+                selectedCountry = cart[0].code;
+            }
+            
+            // Generate 10 digit angka acak
+            const randomNumber = Math.floor(1000000000 + Math.random() * 9000000000).toString().substr(0, 10);
+            const formattedNumber = randomNumber.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3");
+            
+            // Tampilkan nomor dengan kode negara yang dipilih
+            document.getElementById('phoneNumber').textContent = 
+                `${countryPrefixes[selectedCountry]} ${formattedNumber}`;
+        }
+        
+        // Ambil OTP
+        function getOTP() {
+            // Generate 6 digit OTP acak
+            const otp = Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('otpCode').textContent = otp;
+            document.getElementById('otpContainer').style.display = 'block';
+            
+            // Sembunyikan tombol setelah diklik
+            event.target.style.display = 'none';
+        }
+        
+        // Inisialisasi halaman
+        document.addEventListener('DOMContentLoaded', function() {
+            // Pastikan halaman login yang aktif pertama kali
+            showPage('loginPage');
+        });
+    </script>
+</body>
+</html>
